@@ -1,0 +1,278 @@
+
+/* GENERAL STYLING */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f0ff;
+    margin: 0;
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    color: #29243a;
+}
+
+
+/* MAIN CONTAINER */
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 700px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(70, 45, 120, 0.10);
+    height: fit-content;
+}
+
+h1 {
+    color: #7654c9;
+    text-align: center;
+    font-size: 32px;
+}
+
+.container > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+
+/* INPUT SECTION */
+
+.input-section {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) auto auto auto;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+input, select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 0;
+}
+
+#taskInput {
+    width: 100%;
+}
+
+
+/* BUTTONS */
+
+button {
+    padding: 12px 16px;
+    background: #7654c9;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #5838a8;
+    transform: translateY(-2px);
+}
+
+
+/* TASK STATISTICS */
+
+.task-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+
+/* PROGRESS BAR */
+
+.progress-section {
+    margin-top: 25px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #eee8ff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progressFill {
+    height: 100%;
+    background: #7654c9;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progressText {
+    text-align: right;
+    color: #7654c9;
+    font-size: 13px;
+}
+
+
+/* FILTER BUTTONS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.filters button {
+    background: #eee8ff;
+    color: #6545b5;
+}
+
+.filters button:hover {
+    background: #7654c9;
+    color: white;
+}
+
+
+/* TASK LIST */
+
+#taskList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#taskList li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 15px;
+    margin-bottom: 12px;
+    background: #f6f3ff;
+    border-radius: 10px;
+}
+
+li input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #7654c9;
+    cursor: pointer;
+}
+
+li span {
+    flex: 1;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #999;
+}
+
+
+/* PRIORITY LABELS */
+
+.task-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.priority {
+    padding: 5px 8px;
+    border-radius: 5px;
+    width: fit-content;
+}
+
+.priority.high {
+    background: #ffe0e0;
+    color: #d62828;
+}
+
+.priority.medium {
+    background: #fff0cc;
+    color: #a66a00;
+}
+
+.priority.low {
+    background: #dff5e5;
+    color: #168044;
+}
+
+
+/* DELETE BUTTON */
+
+li button {
+    padding: 9px 13px;
+}
+
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .container {
+        padding: 22px 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .input-section {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #taskInput {
+        grid-column: 1 / -1;
+    }
+
+    #addBtn {
+        grid-column: 1 / -1;
+    }
+
+    .task-stats {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    #taskList li {
+        gap: 8px;
+    }
+
+}
+/* Overdue task styling */
+
+#taskList li.overdue {
+    border-left: 5px solid #e63946;
+    background: #fff0f0;
+}
+
+#taskList li.overdue .task-details::after {
+    content: "OVERDUE!";
+    color: #d62828;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+/* Sorting button */
+
+#sortPriorityBtn {
+    background: #6545b5;
+    color: white;
+}
