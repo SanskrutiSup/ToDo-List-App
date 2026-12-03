@@ -27,4 +27,4 @@ built using HTML, CSS and JavaScript.
 3. Open index.html in your browser.
 
 ## Author
-Your Name
+Sanskruti Supekar
